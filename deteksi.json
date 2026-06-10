@@ -1,0 +1,53 @@
+{
+	"1": {
+		"inputs": {
+			"model": "Florence-2-base",
+			"precision": "fp16",
+			"convert_to_safetensors": false
+		},
+		"class_type": "Florence2ModelLoader",
+		"_meta": {
+			"title": "Florence2ModelLoader"
+		}
+	},
+	"2": {
+		"inputs": {
+			"text_input": "",
+			"task": "caption",
+			"fill_mask": true,
+			"keep_model_loaded": false,
+			"max_new_tokens": 1024,
+			"num_beams": 3,
+			"do_sample": true,
+			"output_mask_select": "",
+			"seed": 1058407868534932,
+			"image": ["20", 0],
+			"florence2_model": ["1", 0]
+		},
+		"class_type": "Florence2Run",
+		"_meta": {
+			"title": "Florence2Run"
+		}
+	},
+	"20": {
+		"inputs": {
+			"image": "man_with_glasses.jpeg"
+		},
+		"class_type": "LoadImage",
+		"_meta": {
+			"title": "Load Image"
+		}
+	},
+	"21": {
+		"inputs": {
+			"preview_markdown": "A man in a suit and tie wearing glasses.",
+			"preview_text": "A man in a suit and tie wearing glasses.",
+			"previewMode": false,
+			"source": ["2", 2]
+		},
+		"class_type": "PreviewAny",
+		"_meta": {
+			"title": "Preview as Text"
+		}
+	}
+}
