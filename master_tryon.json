@@ -1,255 +1,348 @@
 {
-	"3": {
-		"inputs": {
-			"seed": 128258896810050,
-			"steps": 8,
-			"cfg": 1,
-			"sampler_name": "euler",
-			"scheduler": "simple",
-			"denoise": 1,
-			"model": ["159", 0],
-			"positive": ["129", 0],
-			"negative": ["163", 0],
-			"latent_image": ["101", 0]
-		},
-		"class_type": "KSampler",
-		"_meta": {
-			"title": "KSampler"
-		}
-	},
-	"8": {
-		"inputs": {
-			"samples": ["3", 0],
-			"vae": ["39", 0]
-		},
-		"class_type": "VAEDecode",
-		"_meta": {
-			"title": "VAE Decode"
-		}
-	},
-	"37": {
-		"inputs": {
-			"unet_name": "qwen_image_edit_2509_fp8_e4m3fn.safetensors",
-			"weight_dtype": "fp8_e4m3fn"
-		},
-		"class_type": "UNETLoader",
-		"_meta": {
-			"title": "Load Diffusion Model"
-		}
-	},
-	"38": {
-		"inputs": {
-			"clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
-			"type": "qwen_image",
-			"device": "default"
-		},
-		"class_type": "CLIPLoader",
-		"_meta": {
-			"title": "Load CLIP"
-		}
-	},
-	"39": {
-		"inputs": {
-			"vae_name": "qwen_image_vae.safetensors"
-		},
-		"class_type": "VAELoader",
-		"_meta": {
-			"title": "Load VAE"
-		}
-	},
-	"60": {
-		"inputs": {
-			"filename_prefix": "ComfyUI",
-			"images": ["8", 0]
-		},
-		"class_type": "SaveImage",
-		"_meta": {
-			"title": "Save Image"
-		}
-	},
-	"78": {
-		"inputs": {
-			"image": "garment.jpeg"
-		},
-		"class_type": "LoadImage",
-		"_meta": {
-			"title": "Load Image"
-		}
-	},
-	"101": {
-		"inputs": {
-			"width": 1024,
-			"height": 1024,
-			"batch_size": 1
-		},
-		"class_type": "EmptyLatentImage",
-		"_meta": {
-			"title": "Empty Latent Image"
-		}
-	},
-	"129": {
-		"inputs": {
-			"prompt": "extract the full body and the full outfit from front and from back onto a white background.",
-			"clip": ["38", 0],
-			"vae": ["39", 0],
-			"image1": ["78", 0],
-			"image2": ["162", 0]
-		},
-		"class_type": "TextEncodeQwenImageEditPlus",
-		"_meta": {
-			"title": "TextEncodeQwenImageEditPlus"
-		}
-	},
-	"136": {
-		"inputs": {
-			"lora_name": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-fp32.safetensors",
-			"strength_model": 1,
-			"model": ["37", 0]
-		},
-		"class_type": "LoraLoaderModelOnly",
-		"_meta": {
-			"title": "Load LoRA"
-		}
-	},
-	"159": {
-		"inputs": {
-			"lora_name": "extract-outfit_v3.safetensors",
-			"strength_model": 1,
-			"model": ["136", 0]
-		},
-		"class_type": "LoraLoaderModelOnly",
-		"_meta": {
-			"title": "Outfit Extract Lora"
-		}
-	},
-	"162": {
-		"inputs": {
-			"image": "pose_ref.png"
-		},
-		"class_type": "LoadImage",
-		"_meta": {
-			"title": "Load Image"
-		}
-	},
-	"163": {
-		"inputs": {
-			"conditioning": ["129", 0]
-		},
-		"class_type": "ConditioningZeroOut",
-		"_meta": {
-			"title": "ConditioningZeroOut"
-		}
-	},
-	"164": {
-		"inputs": {
-			"image": "body.jpeg"
-		},
-		"class_type": "LoadImage",
-		"_meta": {
-			"title": "Load Image"
-		}
-	},
-	"165": {
-		"inputs": {
-			"image": ["168", 0]
-		},
-		"class_type": "GetImageSize",
-		"_meta": {
-			"title": "Get Image Size"
-		}
-	},
-	"168": {
-		"inputs": {
-			"upscale_method": "nearest-exact",
-			"megapixels": 1,
-			"resolution_steps": 1,
-			"image": ["164", 0]
-		},
-		"class_type": "ImageScaleToTotalPixels",
-		"_meta": {
-			"title": "ImageScaleToTotalPixels"
-		}
-	},
-	"172": {
-		"inputs": {
-			"lora_name": "clothtransfer.safetensors",
-			"strength_model": 1,
-			"model": ["136", 0]
-		},
-		"class_type": "LoraLoaderModelOnly",
-		"_meta": {
-			"title": "Outfit Extract Lora"
-		}
-	},
-	"175": {
-		"inputs": {
-			"prompt": "Transfer the outfit from the reference to this person.\n\nCarefully observe the person's head:\n- If the person is already wearing a hijab: generate a new hijab that perfectly matches the color, pattern, and style of the transferred outfit. Make it look natural and well-draped.\n- If the person is NOT wearing a hijab: do NOT add any hijab or head covering. Keep the hair exactly as it is.\n\nEnsure the overall look is cohesive and realistic.",
-			"clip": ["38", 0],
-			"vae": ["39", 0],
-			"image1": ["168", 0],
-			"image2": ["8", 0]
-		},
-		"class_type": "TextEncodeQwenImageEditPlus",
-		"_meta": {
-			"title": "TextEncodeQwenImageEditPlus"
-		}
-	},
-	"176": {
-		"inputs": {
-			"conditioning": ["175", 0]
-		},
-		"class_type": "ConditioningZeroOut",
-		"_meta": {
-			"title": "ConditioningZeroOut"
-		}
-	},
-	"177": {
-		"inputs": {
-			"width": ["165", 0],
-			"height": ["165", 1],
-			"batch_size": 1
-		},
-		"class_type": "EmptyLatentImage",
-		"_meta": {
-			"title": "Empty Latent Image"
-		}
-	},
-	"180": {
-		"inputs": {
-			"seed": 249868328783261,
-			"steps": 8,
-			"cfg": 1,
-			"sampler_name": "euler",
-			"scheduler": "simple",
-			"denoise": 1,
-			"model": ["172", 0],
-			"positive": ["175", 0],
-			"negative": ["176", 0],
-			"latent_image": ["177", 0]
-		},
-		"class_type": "KSampler",
-		"_meta": {
-			"title": "KSampler"
-		}
-	},
-	"181": {
-		"inputs": {
-			"filename_prefix": "ComfyUI",
-			"images": ["182", 0]
-		},
-		"class_type": "SaveImage",
-		"_meta": {
-			"title": "Save Image"
-		}
-	},
-	"182": {
-		"inputs": {
-			"samples": ["180", 0],
-			"vae": ["39", 0]
-		},
-		"class_type": "VAEDecode",
-		"_meta": {
-			"title": "VAE Decode"
-		}
-	}
+  "3": {
+    "inputs": {
+      "seed": 343756067752423,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "159",
+        0
+      ],
+      "positive": [
+        "129",
+        0
+      ],
+      "negative": [
+        "163",
+        0
+      ],
+      "latent_image": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "37": {
+    "inputs": {
+      "unet_name": "qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "38": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "39": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "60": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "78": {
+    "inputs": {
+      "image": "garment.jpeg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "101": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "129": {
+    "inputs": {
+      "prompt": "extract the full body and the full outfit from front and from back onto a white background.",
+      "clip": [
+        "38",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "image1": [
+        "78",
+        0
+      ],
+      "image2": [
+        "162",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "TextEncodeQwenImageEditPlus"
+    }
+  },
+  "136": {
+    "inputs": {
+      "lora_name": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-fp32.safetensors",
+      "strength_model": 1,
+      "model": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "159": {
+    "inputs": {
+      "lora_name": "extract-outfit_v3.safetensors",
+      "strength_model": 1,
+      "model": [
+        "136",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Outfit Extract Lora"
+    }
+  },
+  "162": {
+    "inputs": {
+      "image": "pose_ref.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "163": {
+    "inputs": {
+      "conditioning": [
+        "129",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "164": {
+    "inputs": {
+      "image": "body.jpeg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "165": {
+    "inputs": {
+      "image": [
+        "168",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "168": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "megapixels": 1,
+      "resolution_steps": 1,
+      "image": [
+        "164",
+        0
+      ]
+    },
+    "class_type": "ImageScaleToTotalPixels",
+    "_meta": {
+      "title": "ImageScaleToTotalPixels"
+    }
+  },
+  "172": {
+    "inputs": {
+      "lora_name": "clothtransfer.safetensors",
+      "strength_model": 1,
+      "model": [
+        "136",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Outfit Extract Lora"
+    }
+  },
+  "175": {
+    "inputs": {
+      "prompt": "Step 1: Transfer the outfit from the reference onto the person.\nStep 2: Replace the entire background with a cyberpunk night cityscape neon signs, holographic ads, rainy reflective streets, dark futuristic skyscrapers.\nStep 3: Do NOT change the person's face, skin, body shape, or pose.\nStep 4: Match the subject's lighting entirely to the background environment. \nThe subject should appear darker and moodier to match the night scene, \nwith directional light and shadows coming from the same light sources in the background. \nReduce overall brightness on the subject to blend naturally with the dark night atmosphere. \nThe subject must look physically present and grounded in the scene, not pasted on top.",
+      "clip": [
+        "38",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "image1": [
+        "168",
+        0
+      ],
+      "image2": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "TextEncodeQwenImageEditPlus"
+    }
+  },
+  "176": {
+    "inputs": {
+      "conditioning": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "177": {
+    "inputs": {
+      "width": [
+        "165",
+        0
+      ],
+      "height": [
+        "165",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "180": {
+    "inputs": {
+      "seed": 1115547439084652,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "172",
+        0
+      ],
+      "positive": [
+        "175",
+        0
+      ],
+      "negative": [
+        "176",
+        0
+      ],
+      "latent_image": [
+        "177",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "181": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "182",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "182": {
+    "inputs": {
+      "samples": [
+        "180",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  }
 }
